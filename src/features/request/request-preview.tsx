@@ -25,6 +25,11 @@ export function RequestPreview() {
     regionRef.current?.querySelector<HTMLElement>(selector)?.focus();
   }, [state.focusTarget, state.issues]);
 
+  useEffect(() => {
+    if (state.step !== "prepared") return;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  }, [reduceMotion, state.step]);
+
   return (
     <div
       className={`request-preview${state.step === "prepared" ? " request-preview--prepared" : ""}`}

@@ -1,6 +1,7 @@
 # Good Attic & Roofing Contractor Services Media Manifest
 
-**Status:** Approved for implementation  
+**Status:** Approved concepts; corrected production derivatives awaiting final visual approval
+
 **Prepared:** August 1, 2026  
 **Scope:** Owner-review demo visual concepts and planned production-media boundary
 
@@ -31,14 +32,26 @@ All five proposed baseline files were inspected with `view_image` at original re
 
 No supplied company logo, project photography, team photography, vehicle imagery, property imagery, video, certification file, manufacturer asset, or documentary proof is available or approved for this demo.
 
-The proposed production interface therefore uses:
+The corrected production interface uses:
 
-- Code-native React Three Fiber geometry for abstract roof planes and rain particles
-- Code-native SVG for the resolved roof contour, service diagrams, icons, and technical rules
-- CSS for surface color, grain, and layout treatment
-- Code-native text-only business name
+- Higgsfield-generated abstract roof, gutter, rain, water-path, and technical-field artwork
+- Responsive AVIF and WebP derivatives selected through semantic `<picture>` elements
+- Code-native SVG and CSS for service diagrams, icons, technical rules, rain drift, and the chalk-line journey
+- Code-native text-only business name, headings, reviews, notices, and controls
 
 The concept PNG files are design references only. They must not be placed in `public/`, displayed as UI, or represented as company work.
+
+## Corrected production artwork
+
+All accepted masters were generated on August 1, 2026 from an approved concept reference. They were inspected at original resolution before conversion. The generated sources remain in `docs/design/generated/`; only optimized derivatives are served publicly.
+
+| Media ID | Source and job | Native dimensions | Public derivatives | Intended surface | Alt treatment | Documentary status | Approval |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `PROD-01` | `higgsfield-weatherline-hero-desktop.png`; Higgsfield Nano Banana Pro job `45cbce10-ad27-4066-aed4-3829be6b3260` | 2752 x 1536 | `weatherline-hero-desktop.avif/.webp`, 2560 x 1440 | Desktop/tablet homepage hero | Empty alt; decorative | Abstract technical roof and gutter plate; no property, people, damage, or proof | Pending final screenshot approval |
+| `PROD-02` | `higgsfield-weatherline-hero-mobile.png`; Higgsfield Nano Banana Pro job `123d7dab-4c84-45d2-abb8-1e019fda8906` | 1536 x 2752 | `weatherline-hero-mobile.avif/.webp`, 1440 x 2560; also the derived `request-gutter-mobile.avif/.webp` | Mobile homepage and prepared-request visual field | Empty alt; decorative | Abstract technical roof and gutter plate; no property, people, damage, or proof | Pending final screenshot approval |
+| `PROD-03` | `higgsfield-request-gutter-desktop.png`; Higgsfield Seedream 4.5 job `eee5e8cb-7c28-45b2-85d9-ff095285a717` | 1440 x 2560 | Cropped `request-gutter-desktop.avif/.webp`, 900 x 1800 | Desktop request information rail | Empty alt; decorative | Technical gutter cutaway; no property, people, damage, or proof | Pending final screenshot approval |
+
+`PROD-02` is reused for the mobile request state because the dedicated request-mobile generation introduced an identifiable facade and was rejected. Reusing the approved abstract mobile master preserves consistency and avoids documentary cues.
 
 ## Typography records
 
@@ -50,6 +63,12 @@ The concept PNG files are design references only. They must not be placed in `pu
 ## Rejected material
 
 The initial hero draft was rejected because its realistic shingles and siding could read as documentary project photography. It is not part of the workspace, approved concept set, media inventory, or implementation baseline.
+
+Three Higgsfield correction outputs were also rejected and removed from the workspace:
+
+- Seedream desktop hero job `ce197ddc-565f-4e3f-b0c0-3abcde00681e` introduced a bright split presentation-board field instead of a full-bleed dark composition.
+- Seedream mobile hero job `00868bf4-2d64-4460-a044-df9e94ccff7d` introduced a rounded poster/product frame on a bright background.
+- Seedream mobile request job `482a9794-252f-4c55-aa4d-c48f791c953f` introduced an identifiable house facade and was not eligible for public use.
 
 ## Approval effect
 

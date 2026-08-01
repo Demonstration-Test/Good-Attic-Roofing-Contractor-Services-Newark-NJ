@@ -87,6 +87,7 @@ describe("RequestPreview", () => {
 
   it("prepares without implying transmission and offers call, edit, and clear actions", async () => {
     const user = userEvent.setup();
+    const scrollSpy = vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
     render(<RequestPreview />);
     await reachReview(user);
 
@@ -102,6 +103,10 @@ describe("RequestPreview", () => {
     );
     expect(screen.getByRole("button", { name: "Edit request" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Clear request" })).toBeInTheDocument();
+    expect(screen.getByText("Preferred callback")).toBeInTheDocument();
+    expect(screen.getByText("Contact details")).toBeInTheDocument();
+    expect(screen.getByText(/Jordan Lee · 973-555-0198/)).toBeInTheDocument();
+    expect(scrollSpy).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
     expect(screen.queryByText(/confirmation|appointment|staff assigned|thank you|delivered/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/success/i)).not.toBeInTheDocument();
 

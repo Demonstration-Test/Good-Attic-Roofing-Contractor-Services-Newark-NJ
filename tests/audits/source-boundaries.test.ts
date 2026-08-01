@@ -23,16 +23,21 @@ describe("public implementation boundaries", () => {
     expect(source).not.toMatch(/console\.|analytics|gtag\s*\(|dataLayer/);
   });
 
-  it("ships a resolved SVG hero and an explicit reduced-motion treatment", async () => {
-    const [hero, quality, css] = await Promise.all([
+  it("ships responsive decorative media without the obsolete WebGL runtime", async () => {
+    const [hero, media, css, packageJson] = await Promise.all([
       readFile(path.join(workspace, "src", "features", "weatherline", "weatherline-hero.tsx"), "utf8"),
-      readFile(path.join(workspace, "src", "features", "weatherline", "quality-tier.ts"), "utf8"),
+      readFile(path.join(workspace, "src", "components", "responsive-decorative-media.tsx"), "utf8"),
       readFile(path.join(workspace, "src", "app", "globals.css"), "utf8"),
+      readFile(path.join(workspace, "package.json"), "utf8"),
     ]);
 
-    expect(hero).toContain("ResolvedRoofContour");
-    expect(hero).toContain('tier !== "static"');
-    expect(quality).toContain('static: { dpr: 1, rainMarks: 0, canvas: false }');
+    expect(hero).toContain("ResponsiveDecorativeMedia");
+    expect(hero).not.toContain("ResolvedRoofContour");
+    expect(hero).not.toContain("weatherline-scene");
+    expect(media).toContain('media="(max-width: 760px)"');
+    expect(media).toContain('alt=""');
+    expect(packageJson).not.toContain('"@react-three/fiber"');
+    expect(packageJson).not.toContain('"three"');
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
     expect(css).toContain(".chalk-line-journey");
   });

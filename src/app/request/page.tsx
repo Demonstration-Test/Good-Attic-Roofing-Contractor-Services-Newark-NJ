@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PhoneLink } from "@/components/phone-link";
+import { ResponsiveDecorativeMedia } from "@/components/responsive-decorative-media";
 import { siteConfig } from "@/content/site-config";
 import { RequestPreview } from "@/features/request/request-preview";
 
@@ -16,12 +17,15 @@ export default function RequestPage() {
       <section className="request-shell" aria-label="Local request preview">
         <RequestPreview />
         <aside className="request-callout">
-          <h2>Before you continue</h2>
-          <p>Your information stays in this browser. It is not sent, stored, or scheduled.</p>
-          <span className="request-callout__line" aria-hidden="true" />
-          <h2>Call instead</h2>
-          <PhoneLink className="request-phone">{siteConfig.phone.display}</PhoneLink>
-          <p>{siteConfig.hours.display}</p>
+          <ResponsiveDecorativeMedia role="request-gutter" className="request-callout__media" />
+          <div className="request-callout__content">
+            <h2>Before you continue</h2>
+            <p>Your information stays in this browser. It is not sent, stored, or scheduled.</p>
+            <span className="request-callout__line" aria-hidden="true" />
+            <h2>Call instead</h2>
+            <PhoneLink className="request-phone">{siteConfig.phone.display}</PhoneLink>
+            <p>{siteConfig.hours.display}</p>
+          </div>
         </aside>
       </section>
     </main>

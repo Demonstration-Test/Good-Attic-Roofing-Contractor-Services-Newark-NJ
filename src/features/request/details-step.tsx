@@ -112,7 +112,7 @@ export function DetailsStep({ state, dispatch }: DetailsStepProps) {
         <button className="action action--paper" type="button" onClick={() => dispatch({ type: "BACK" })}>
           Back
         </button>
-        <button className="action action--dark" type="button" onClick={() => dispatch({ type: "CONTINUE" })}>
+        <button className="action action--primary" type="button" onClick={() => dispatch({ type: "CONTINUE" })}>
           Review request
         </button>
       </div>

@@ -34,15 +34,28 @@ export function ReviewStep({ state, dispatch }: ReviewStepProps) {
   );
 }
 
-export function RequestSummaryLedger({ summary }: { summary: RequestSummary }) {
-  const rows = [
-    ["Service", summary.service],
-    ["Name", summary.name],
-    ["Phone", summary.phone],
-    ["Email", summary.email || "Not provided"],
-    ["Callback preference", summary.callbackPeriod],
-    ["Concern", summary.description],
-  ];
+export function RequestSummaryLedger({
+  summary,
+  variant = "full",
+}: {
+  summary: RequestSummary;
+  variant?: "full" | "prepared";
+}) {
+  const contactDetails = [summary.name, summary.phone].join(" · ");
+  const rows = variant === "prepared"
+    ? [
+        ["Service", summary.service],
+        ["Preferred callback", summary.callbackPeriod],
+        ["Contact details", contactDetails],
+      ]
+    : [
+        ["Service", summary.service],
+        ["Name", summary.name],
+        ["Phone", summary.phone],
+        ["Email", summary.email || "Not provided"],
+        ["Callback preference", summary.callbackPeriod],
+        ["Concern", summary.description],
+      ];
 
   return (
     <dl className="request-summary-ledger">

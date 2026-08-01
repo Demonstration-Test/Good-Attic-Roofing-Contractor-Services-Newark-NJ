@@ -112,16 +112,27 @@ for (const [route, document] of documents) {
     assert.equal(link.getAttribute("href"), expectedPhoneHref, `${route} contains an inconsistent phone link.`);
   }
 
-  for (const element of document.querySelectorAll("a[href], link[href], script[src], img[src]")) {
-    const value = element.getAttribute("href") ?? element.getAttribute("src");
-    if (!value || !value.startsWith("/") || value.startsWith("//")) continue;
-    const target = localFile(value);
-    assert.ok(existsSync(target), `${route} references missing local target ${value}.`);
+  for (const element of document.querySelectorAll("a[href], link[href], script[src], img[src], source[srcset]")) {
+    const value = element.getAttribute("href") ?? element.getAttribute("src") ?? element.getAttribute("srcset");
+    if (!value) continue;
+    const localValues = value.split(",").map((candidate) => candidate.trim().split(/\s+/, 1)[0]);
+    for (const localValue of localValues) {
+      if (!localValue.startsWith("/") || localValue.startsWith("//")) continue;
+      const target = localFile(localValue);
+      assert.ok(existsSync(target), `${route} references missing local target ${localValue}.`);
+    }
   }
 }
 
 const home = documents.get("/");
-assert.ok(home.querySelector("svg.weatherline-fallback"), "Homepage is missing the resolved SVG roof fallback.");
+const heroMedia = home.querySelector('picture[data-decorative-media="weatherline-hero"]');
+assert.ok(heroMedia, "Homepage is missing the responsive decorative hero media.");
+assert.equal(heroMedia.querySelector("img")?.getAttribute("alt"), "", "Hero media must remain decorative.");
+assert.equal(heroMedia.querySelectorAll("source").length, 4, "Hero media must emit mobile and desktop AVIF/WebP sources.");
+assert.ok(
+  [...heroMedia.querySelectorAll("source")].some((source) => source.getAttribute("media") === "(max-width: 760px)"),
+  "Hero media is missing its mobile source contract.",
+);
 assert.equal(home.querySelectorAll("canvas").length, 0, "Homepage should not emit a server-rendered canvas.");
 assert.equal(home.querySelectorAll(".service-list > li").length, 6, "Homepage must expose six services.");
 
@@ -130,6 +141,10 @@ assert.equal(reviews.querySelectorAll("figure.review-entry").length, 6, "Reviews
 
 const request = documents.get("/request/");
 assert.equal(request.querySelectorAll('input[name="serviceId"]').length, 6, "Request page must emit six choices.");
+assert.ok(
+  request.querySelector('picture[data-decorative-media="request-gutter"]'),
+  "Request page is missing the decorative gutter rail media.",
+);
 assert.ok(
   request.body.textContent.includes("Demo only — nothing is sent or scheduled."),
   "Request page must emit the honest no-send notice without JavaScript.",
@@ -144,4 +159,4 @@ const emittedCss = (await Promise.all(
 )).join("\n");
 assert.match(emittedCss, /prefers-reduced-motion:\s*reduce/, "Reduced-motion CSS was not emitted.");
 
-console.log(`Static audit passed: ${routes.length} routes, local links/assets, factual boundaries, and fallbacks verified.`);
+console.log(`Static audit passed: ${routes.length} routes, responsive media, local links/assets, and factual boundaries verified.`);

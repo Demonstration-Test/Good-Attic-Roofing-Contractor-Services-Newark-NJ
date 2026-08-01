@@ -1,7 +1,7 @@
 import { DemoNotice } from "@/components/demo-notice";
 import { BusinessHours } from "@/components/business-hours";
 import { PhoneLink } from "@/components/phone-link";
-import { ResolvedRoofContour } from "@/features/weatherline/resolved-roof-contour";
+import { ResponsiveDecorativeMedia } from "@/components/responsive-decorative-media";
 
 import { RequestSummaryLedger } from "./review-step";
 import type { RequestEvent, RequestSummary } from "./request-types";
@@ -15,7 +15,11 @@ export function PreparedStep({ summary, dispatch }: PreparedStepProps) {
   return (
     <div className="request-step request-prepared-step">
       <section className="request-prepared-hero">
-        <ResolvedRoofContour />
+        <ResponsiveDecorativeMedia
+          role="request-gutter"
+          className="request-prepared-hero__media"
+          priority
+        />
         <header className="request-step-heading">
           <span className="request-kicker">Local preview ready</span>
           <h1>Request prepared—not sent or scheduled.</h1>
@@ -24,7 +28,7 @@ export function PreparedStep({ summary, dispatch }: PreparedStepProps) {
       </section>
       <section className="request-prepared-body" aria-labelledby="prepared-summary-heading">
         <h2 id="prepared-summary-heading">Your request</h2>
-        <RequestSummaryLedger summary={summary} />
+        <RequestSummaryLedger summary={summary} variant="prepared" />
         <div className="request-step-actions request-prepared-actions">
           <PhoneLink className="action action--primary" ariaLabel="Call now">Call now</PhoneLink>
           <button className="action action--paper" type="button" onClick={() => dispatch({ type: "EDIT" })}>

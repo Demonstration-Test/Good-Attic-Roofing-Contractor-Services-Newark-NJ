@@ -11,8 +11,13 @@ export function resolvePublishBasePath(value?: string): string {
   return `/${segment}`;
 }
 
+const publishBasePath = resolvePublishBasePath(process.env.PUBLISH_BASE_PATH);
+
 const nextConfig: NextConfig = {
-  basePath: resolvePublishBasePath(process.env.PUBLISH_BASE_PATH),
+  basePath: publishBasePath,
+  env: {
+    NEXT_PUBLIC_PUBLISH_BASE_PATH: publishBasePath,
+  },
   output: "export",
   trailingSlash: true,
   reactStrictMode: true,
