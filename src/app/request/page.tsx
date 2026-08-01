@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { PageIntro } from "@/components/page-intro";
 import { PhoneLink } from "@/components/phone-link";
 import { siteConfig } from "@/content/site-config";
 import { RequestPreview } from "@/features/request/request-preview";
@@ -14,12 +13,12 @@ export const metadata: Metadata = {
 export default function RequestPage() {
   return (
     <main id="main-content" className="inner-page request-page">
-      <PageIntro title="Prepare a service request">
-        <p>Build a request summary locally, then call the business to make contact.</p>
-      </PageIntro>
       <section className="request-shell" aria-label="Local request preview">
         <RequestPreview />
         <aside className="request-callout">
+          <h2>Before you continue</h2>
+          <p>Your information stays in this browser. It is not sent, stored, or scheduled.</p>
+          <span className="request-callout__line" aria-hidden="true" />
           <h2>Call instead</h2>
           <PhoneLink className="request-phone">{siteConfig.phone.display}</PhoneLink>
           <p>{siteConfig.hours.display}</p>

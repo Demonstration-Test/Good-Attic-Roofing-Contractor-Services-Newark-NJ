@@ -66,7 +66,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
         </div>
         <aside className="service-detail__actions">
           <PhoneLink className="action action--primary">Call {siteConfig.phone.display}</PhoneLink>
-          <Link className="action action--secondary-light" href="/request/">
+          <Link className="action action--secondary-light" href="/request/" prefetch={false}>
             <span>Prepare a service request</span>
             <ArrowIcon className="icon" />
           </Link>
@@ -74,7 +74,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
         </aside>
       </section>
       <nav className="back-link" aria-label="Back to services">
-        <Link href="/services/">← All services</Link>
+        <Link href="/services/" prefetch={false}>← All services</Link>
       </nav>
     </main>
   );

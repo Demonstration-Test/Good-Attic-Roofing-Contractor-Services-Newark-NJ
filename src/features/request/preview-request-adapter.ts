@@ -29,11 +29,14 @@ export function toFieldIssues(input: unknown): FieldIssue[] {
     return [];
   }
 
+  const seenFields = new Set<RequestField>();
   return result.error.issues.flatMap((issue) => {
     const field = issue.path[0];
-    return typeof field === "string" && requestFields.has(field as RequestField)
-      ? [{ field: field as RequestField, message: issue.message }]
-      : [];
+    if (typeof field !== "string" || !requestFields.has(field as RequestField)) return [];
+    const requestField = field as RequestField;
+    if (seenFields.has(requestField)) return [];
+    seenFields.add(requestField);
+    return [{ field: requestField, message: issue.message }];
   });
 }
 

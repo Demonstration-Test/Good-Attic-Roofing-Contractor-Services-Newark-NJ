@@ -17,10 +17,10 @@ export function SiteFooter() {
         <BusinessHours />
       </div>
       <nav aria-label="Footer navigation">
-        <Link href="/services/">Services</Link>
-        <Link href="/reviews/">Reviews</Link>
-        <Link href="/request/">Request</Link>
-        <Link href="/privacy/">Privacy</Link>
+        <Link href="/services/" prefetch={false}>Services</Link>
+        <Link href="/reviews/" prefetch={false}>Reviews</Link>
+        <Link href="/request/" prefetch={false}>Request</Link>
+        <Link href="/privacy/" prefetch={false}>Privacy</Link>
       </nav>
       <p className="footer-demo">Owner-review demo. Requests are not transmitted or scheduled.</p>
     </footer>

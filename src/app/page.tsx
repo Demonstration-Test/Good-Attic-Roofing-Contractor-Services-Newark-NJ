@@ -22,7 +22,7 @@ export default function HomePage() {
           </p>
           <div className="hero-actions">
             <PhoneLink className="action action--primary">Call {siteConfig.phone.display}</PhoneLink>
-            <Link className="action action--secondary" href="/request/">
+            <Link className="action action--secondary" href="/request/" prefetch={false}>
               <span>Prepare a service request</span>
               <ArrowIcon className="icon" />
             </Link>
@@ -52,7 +52,7 @@ export default function HomePage() {
           <span className="quote-mark" aria-hidden="true">”</span>
         </header>
         <ReviewLedger featuredOnly />
-        <Link className="action action--outline-orange" href="/reviews/">
+        <Link className="action action--outline-orange" href="/reviews/" prefetch={false}>
           <span>Read all reviews</span>
           <ArrowIcon className="icon" />
         </Link>
@@ -65,7 +65,7 @@ export default function HomePage() {
         </div>
         <div className="final-cta__actions">
           <PhoneLink className="action action--primary">Call {siteConfig.phone.display}</PhoneLink>
-          <Link className="action action--dark" href="/request/">Prepare a request</Link>
+          <Link className="action action--dark" href="/request/" prefetch={false}>Prepare a request</Link>
         </div>
         <BusinessHours />
       </section>

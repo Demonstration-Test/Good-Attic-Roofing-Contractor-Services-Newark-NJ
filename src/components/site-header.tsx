@@ -14,7 +14,7 @@ function NavigationLinks({ mobile = false }: { mobile?: boolean }) {
   return (
     <nav className={mobile ? "mobile-nav" : "desktop-nav"} aria-label={mobile ? "Mobile navigation" : "Primary navigation"}>
       {navItems.map((item) => (
-        <Link key={item.href} href={item.href}>
+        <Link key={item.href} href={item.href} prefetch={false}>
           {item.label}
         </Link>
       ))}
@@ -26,7 +26,7 @@ export function SiteHeader() {
   return (
     <>
       <header className="site-header">
-        <Link className="wordmark" href="/" aria-label={siteConfig.name}>
+        <Link className="wordmark" href="/" aria-label={siteConfig.name} prefetch={false}>
           <span>Good Attic &amp; Roofing</span>
           <span>Contractor Services</span>
         </Link>

@@ -38,6 +38,17 @@ describe("previewRequestAdapter", () => {
     }
   });
 
+  it("returns only the first helpful issue for each invalid field", () => {
+    const result = previewRequestAdapter.prepare({ ...validInput, phone: "" });
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.issues.filter((issue) => issue.field === "phone")).toHaveLength(1);
+      expect(result.issues.find((issue) => issue.field === "phone")?.message).toBe(
+        "Enter a phone number.",
+      );
+    }
+  });
+
   it("never manufactures operational metadata", () => {
     const result = previewRequestAdapter.prepare(validInput);
     const serialized = JSON.stringify(result).toLowerCase();

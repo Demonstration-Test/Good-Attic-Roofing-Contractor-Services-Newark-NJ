@@ -1,6 +1,7 @@
 import { DemoNotice } from "@/components/demo-notice";
+import { BusinessHours } from "@/components/business-hours";
 import { PhoneLink } from "@/components/phone-link";
-import { siteConfig } from "@/content/site-config";
+import { ResolvedRoofContour } from "@/features/weatherline/resolved-roof-contour";
 
 import { RequestSummaryLedger } from "./review-step";
 import type { RequestEvent, RequestSummary } from "./request-types";
@@ -13,25 +14,31 @@ type PreparedStepProps = {
 export function PreparedStep({ summary, dispatch }: PreparedStepProps) {
   return (
     <div className="request-step request-prepared-step">
-      <DemoNotice />
-      <header className="request-step-heading">
-        <span className="request-kicker">Local preview ready</span>
-        <h2>Request prepared—not sent or scheduled.</h2>
-        <p>
-          This summary exists only on this screen. Call {siteConfig.phone.display} to contact the
-          business.
-        </p>
-      </header>
-      <RequestSummaryLedger summary={summary} />
-      <div className="request-step-actions request-prepared-actions">
-        <PhoneLink className="action action--primary" ariaLabel="Call now">Call now</PhoneLink>
-        <button className="action action--paper" type="button" onClick={() => dispatch({ type: "EDIT" })}>
-          Edit request
-        </button>
-        <button className="request-clear" type="button" onClick={() => dispatch({ type: "CLEAR" })}>
-          Clear request
-        </button>
-      </div>
+      <section className="request-prepared-hero">
+        <ResolvedRoofContour />
+        <header className="request-step-heading">
+          <span className="request-kicker">Local preview ready</span>
+          <h1>Request prepared—not sent or scheduled.</h1>
+          <p>Nothing has been sent to the business. Call to make contact.</p>
+        </header>
+      </section>
+      <section className="request-prepared-body" aria-labelledby="prepared-summary-heading">
+        <h2 id="prepared-summary-heading">Your request</h2>
+        <RequestSummaryLedger summary={summary} />
+        <div className="request-step-actions request-prepared-actions">
+          <PhoneLink className="action action--primary" ariaLabel="Call now">Call now</PhoneLink>
+          <button className="action action--paper" type="button" onClick={() => dispatch({ type: "EDIT" })}>
+            Edit request
+          </button>
+          <button className="request-clear" type="button" onClick={() => dispatch({ type: "CLEAR" })}>
+            Clear request
+          </button>
+        </div>
+      </section>
+      <aside className="request-prepared-boundary">
+        <DemoNotice />
+        <BusinessHours />
+      </aside>
     </div>
   );
 }

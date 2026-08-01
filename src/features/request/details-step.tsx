@@ -1,3 +1,5 @@
+import { services } from "@/content/services";
+
 import { RequestErrorSummary } from "./request-error-summary";
 import type { RequestEvent, RequestField, RequestState } from "./request-types";
 
@@ -17,13 +19,13 @@ export function DetailsStep({ state, dispatch }: DetailsStepProps) {
   const issueFor = (field: RequestField) => state.issues.find((issue) => issue.field === field);
   const update = (field: Exclude<RequestField, "serviceId">, value: string) =>
     dispatch({ type: "UPDATE_FIELD", field, value });
+  const selectedService = services.find((service) => service.id === state.values.serviceId);
 
   return (
     <div className="request-step request-details-step">
       <header className="request-step-heading">
         <span className="request-kicker">Step 2 of 3</span>
-        <h2>Your contact details</h2>
-        <p>These details remain in this page only. They are not transmitted or saved.</p>
+        <h2>{selectedService?.name ?? "Contact details"}</h2>
       </header>
       <RequestErrorSummary issues={state.issues} />
       <div className="request-fields">

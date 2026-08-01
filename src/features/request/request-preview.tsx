@@ -26,13 +26,24 @@ export function RequestPreview() {
   }, [state.focusTarget, state.issues]);
 
   return (
-    <div className="request-preview" ref={regionRef}>
-      <div className="request-progress" aria-label={`Request preview: ${state.step}`}>
-        <span className={state.step === "service" ? "is-current" : "is-complete"}>01 Service</span>
-        <span className={state.step === "details" ? "is-current" : state.step === "service" ? "" : "is-complete"}>02 Details</span>
-        <span className={state.step === "review" || state.step === "prepared" ? "is-current" : ""}>03 Review</span>
-      </div>
-      {state.step === "service" ? <DemoNotice /> : null}
+    <div
+      className={`request-preview${state.step === "prepared" ? " request-preview--prepared" : ""}`}
+      ref={regionRef}
+    >
+      {state.step !== "prepared" ? (
+        <header className="request-preview-heading">
+          <h1>Prepare a service request</h1>
+          <p>Build a request summary locally, then call the business to make contact.</p>
+        </header>
+      ) : null}
+      {state.step === "service" || state.step === "details" ? <DemoNotice /> : null}
+      {state.step !== "prepared" ? (
+        <div className="request-progress" aria-label={`Request preview: ${state.step}`}>
+          <span className={state.step === "service" ? "is-current" : "is-complete"}>01 Service</span>
+          <span className={state.step === "details" ? "is-current" : state.step === "service" ? "" : "is-complete"}>02 Details</span>
+          <span className={state.step === "review" ? "is-current" : ""}>03 Review</span>
+        </div>
+      ) : null}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={state.step}

@@ -32,7 +32,7 @@ export function ServiceList() {
             <h2>{service.name}</h2>
             <p>{service.summary}</p>
           </div>
-          <Link href={service.href} className="service-link">
+          <Link href={service.href} className="service-link" prefetch={false}>
             <span>View service</span>
             <ArrowIcon className="icon" />
           </Link>

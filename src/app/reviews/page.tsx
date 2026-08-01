@@ -22,7 +22,7 @@ export default function ReviewsPage() {
       </PageIntro>
       <section className="reviews-section reviews-section--page" aria-label="Approved customer reviews">
         <ReviewLedger />
-        <Link className="action action--outline-orange" href="/request/">
+        <Link className="action action--outline-orange" href="/request/" prefetch={false}>
           <span>Prepare a service request</span>
           <ArrowIcon className="icon" />
         </Link>
