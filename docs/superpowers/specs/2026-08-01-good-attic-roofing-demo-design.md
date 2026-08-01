@@ -41,7 +41,7 @@ Service copy may explain these categories in plain, non-promissory language. It 
 
 The demo may display these six relevant reviews exactly as supplied. It may identify each reviewer and show the supplied five-star rating. It will omit relative dates because they become stale. It will not calculate or state an aggregate rating or review count.
 
-Each supplied review record receives a stable source ID and a publication status in `src/content/reviews.ts`. The only publishable IDs are:
+Each approved public review receives a stable source ID in `src/content/reviews.ts`. That production module contains only the six approved records. The only publishable IDs are:
 
 - `mazed-shake`
 - `janice-burke`
@@ -50,7 +50,7 @@ Each supplied review record receives a stable source ID and a publication status
 - `elizabeth-dean`
 - `eileen-edwards`
 
-The complete supplied corpus is preserved as a test-only fixture at `tests/fixtures/supplied-reviews.ts`. Records for Doris Nicholson, Sherree Hill, Nena Rodriguez, Suhad Ak (Gowan), Pat Taylor, A G, Francisco Colon, Edward McGrady, Angie Rocha, and Angela Ocasio Ocasio are marked `excluded_unrelated`. Records for Cristina G, Maria Maticorena, Pebbles Smart, Danza Alme, Lorya Jones, Sandra Omogbai, Bris Bonilla, and Gladys Hunt are marked `excluded_blank`. The public collection is produced by an explicit allowlist of the six publishable source IDs, not keyword or sentiment inference. Tests compare the public IDs against that allowlist and assert that every excluded fixture ID is absent.
+The complete supplied corpus and its publication statuses exist only in the test fixture `tests/fixtures/supplied-reviews.ts`; excluded records never enter the production content module or client bundle. Records for Doris Nicholson, Sherree Hill, Nena Rodriguez, Suhad Ak (Gowan), Pat Taylor, A G, Francisco Colon, Edward McGrady, Angie Rocha, and Angela Ocasio Ocasio are marked `excluded_unrelated` in that fixture. Records for Cristina G, Maria Maticorena, Pebbles Smart, Danza Alme, Lorya Jones, Sandra Omogbai, Bris Bonilla, and Gladys Hunt are marked `excluded_blank`. Tests compare the six production IDs against the approved allowlist and assert that every excluded fixture ID is absent from the production collection.
 
 **Mazed Shake**
 
@@ -112,7 +112,7 @@ The main navigation contains `Services`, `Reviews`, and `Request`. The phone num
 
 No About, Projects, Financing, Commercial, Storm, Emergency, Service Areas, or Contact route is created without owner-approved content.
 
-Next.js uses `output: "export"` and `trailingSlash: true`. Every route above must emit its own `<route>/index.html` artifact and contain its core headings, service copy, reviews, hours, navigation, and phone action in server-rendered HTML. Client navigation is enhancement only. The route verification test opens the emitted HTML files directly and the browser QA loads each deep URL as a fresh navigation with JavaScript disabled.
+Next.js uses `output: "export"` and `trailingSlash: true`. Every route above must emit its own `<route>/index.html` artifact with its route heading, global navigation, phone action, and footer hours in server-rendered HTML. Service copy is required in the emitted HTML for `/`, `/services/`, and each applicable service route. Review text is required in the emitted HTML for `/` and `/reviews/`. The request route emits its demo notice and initial form shell; the privacy route emits its privacy and non-transmission copy. Client navigation is enhancement only. The route verification test opens the emitted HTML files directly and the browser QA loads each deep URL as a fresh navigation with JavaScript disabled.
 
 ## 5. Homepage Narrative
 
@@ -172,6 +172,8 @@ The WebGL quality tier is selected by a pure, unit-tested function:
 
 Browsers that do not expose device memory or hardware concurrency simply ignore the missing signal. Full quality caps device pixel ratio at 1.5 and renders at most 500 rain particles. Reduced quality caps device pixel ratio at 1 and renders at most 120 rain particles with simplified lighting. Static quality mounts no canvas and shows the resolved SVG roof contour. The renderer stops its animation loop while `document.visibilityState !== "visible"` and resumes only on visibility return.
 
+Quality-tier tests cover precedence (`static` always wins), missing browser signals, and the exact boundaries at 2 GB, 4 GB, four logical processors, and 768 CSS pixels.
+
 If WebGL fails or is disabled, the static SVG roof contour preserves the composition and meaning.
 
 `prefers-reduced-motion: reduce` removes scroll scrubbing, particle movement, parallax, animated counting, and smooth scrolling. Content appears immediately, and the roof contour is shown in its resolved state.
@@ -201,11 +203,11 @@ The state values are `service`, `details`, `review`, and `prepared`. Supported e
 - `CONTINUE`: validate the current step, then advance from `service` to `details` or `details` to `review`
 - `UPDATE_FIELD`: update one details field without leaving the state
 - `BACK`: move `details` to `service` or `review` to `details`, preserving values
-- `PREPARE`: validate the complete input and move `review` to `prepared`
+- `PREPARE`: validate the complete input; move `review` to `prepared` only when `PreviewRequestAdapter.prepare()` returns `ok: true`
 - `EDIT`: move `prepared` to `details`, preserving values
 - `CLEAR`: erase every value and return to `service`
 
-Invalid events leave state unchanged. Validation failure returns focus to the first invalid field and never enters the next state.
+Invalid events leave state unchanged. Validation failure, including `PreviewRequestAdapter.prepare()` returning `ok: false`, leaves the machine in `review`, maps `FieldIssue[]` to inline messages, returns focus to the first invalid field, and never enters `prepared`.
 
 The non-transmission notice appears before the first field, on the review step, and in the final state. The final heading is exactly:
 
@@ -241,7 +243,7 @@ Components consume typed data rather than duplicating business facts. Tests shou
 - **WebGL unavailable:** Render the static SVG hero and skip the canvas.
 - **Animation initialization fails:** Content stays visible in its final readable state.
 - **Invalid request field:** Show a specific inline message, preserve other local values, and focus the first invalid field after validation.
-- **Unexpected request action:** Never imply success; return to the review state with the no-send notice intact.
+- **Unexpected request action:** Ignore the event, keep the current state unchanged, and never imply success. A failed `PREPARE` action follows the explicit review-state behavior in Section 8.
 - **Missing decorative media:** Preserve layout with CSS color and line treatment; do not show a broken-image icon or placeholder box.
 - **Slow connection:** Critical copy, navigation, phone action, and static background render before optional animation code.
 
