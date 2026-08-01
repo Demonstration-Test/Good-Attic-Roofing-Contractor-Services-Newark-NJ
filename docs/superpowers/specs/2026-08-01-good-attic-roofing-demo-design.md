@@ -50,7 +50,7 @@ Each approved public review receives a stable source ID in `src/content/reviews.
 - `elizabeth-dean`
 - `eileen-edwards`
 
-The complete supplied corpus and its publication statuses exist only in the test fixture `tests/fixtures/supplied-reviews.ts`; excluded records never enter the production content module or client bundle. Records for Doris Nicholson, Sherree Hill, Nena Rodriguez, Suhad Ak (Gowan), Pat Taylor, A G, Francisco Colon, Edward McGrady, Angie Rocha, and Angela Ocasio Ocasio are marked `excluded_unrelated` in that fixture. Records for Cristina G, Maria Maticorena, Pebbles Smart, Danza Alme, Lorya Jones, Sandra Omogbai, Bris Bonilla, and Gladys Hunt are marked `excluded_blank`. Tests compare the six production IDs against the approved allowlist and assert that every excluded fixture ID is absent from the production collection.
+The complete supplied corpus and its publication statuses exist only in the test fixture `tests/fixtures/supplied-reviews.ts`; excluded records never enter the production content module or client bundle. The fixture is transcribed from the user-supplied August 1, 2026 review attachment, which is preserved verbatim for audit at `docs/source/supplied-reviews-2026-08-01.txt` before fixture creation. Records for Doris Nicholson, Sherree Hill, Nena Rodriguez, Suhad Ak (Gowan), Pat Taylor, A G, Francisco Colon, Edward McGrady, Angie Rocha, and Angela Ocasio Ocasio are marked `excluded_unrelated` in that fixture. Records for Cristina G, Maria Maticorena, Pebbles Smart, Danza Alme, Lorya Jones, Sandra Omogbai, Bris Bonilla, and Gladys Hunt are marked `excluded_blank`. Tests compare the six production IDs against the approved allowlist and assert that every excluded fixture ID is absent from the production collection.
 
 **Mazed Shake**
 
@@ -192,7 +192,7 @@ The typed input contract is:
 
 - `serviceId`: one of the six approved service IDs
 - `name`: trimmed, 2-80 characters
-- `phone`: trimmed, 7-20 characters, containing only digits, spaces, parentheses, `+`, hyphens, or periods
+- `phone`: trimmed, 7-20 characters, containing only digits, spaces, parentheses, `+`, hyphens, or periods, and containing 7-15 digits after punctuation and spaces are removed
 - `email`: optional; empty or a syntactically valid address of at most 254 characters
 - `callbackPeriod`: `morning_8_12`, `afternoon_12_4`, `evening_4_8`, or `no_preference`
 - `description`: trimmed, 10-500 characters
@@ -207,7 +207,7 @@ The state values are `service`, `details`, `review`, and `prepared`. Supported e
 - `EDIT`: move `prepared` to `details`, preserving values
 - `CLEAR`: erase every value and return to `service`
 
-Invalid events leave state unchanged. Validation failure, including `PreviewRequestAdapter.prepare()` returning `ok: false`, leaves the machine in `review`, maps `FieldIssue[]` to inline messages, returns focus to the first invalid field, and never enters `prepared`.
+Invalid events leave state unchanged. A failed `CONTINUE` keeps the current `service` or `details` state. A failed `PREPARE`, including `PreviewRequestAdapter.prepare()` returning `ok: false`, keeps the `review` state. Every validation failure maps `FieldIssue[]` to inline messages, returns focus to the first invalid field in the current step, and never advances the machine.
 
 The non-transmission notice appears before the first field, on the review step, and in the final state. The final heading is exactly:
 
