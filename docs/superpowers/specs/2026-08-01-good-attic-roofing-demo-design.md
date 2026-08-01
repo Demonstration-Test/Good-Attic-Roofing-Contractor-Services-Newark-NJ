@@ -41,6 +41,17 @@ Service copy may explain these categories in plain, non-promissory language. It 
 
 The demo may display these six relevant reviews exactly as supplied. It may identify each reviewer and show the supplied five-star rating. It will omit relative dates because they become stale. It will not calculate or state an aggregate rating or review count.
 
+Each supplied review record receives a stable source ID and a publication status in `src/content/reviews.ts`. The only publishable IDs are:
+
+- `mazed-shake`
+- `janice-burke`
+- `mamie-martinez`
+- `dalu-suter`
+- `elizabeth-dean`
+- `eileen-edwards`
+
+The complete supplied corpus is preserved as a test-only fixture at `tests/fixtures/supplied-reviews.ts`. Records for Doris Nicholson, Sherree Hill, Nena Rodriguez, Suhad Ak (Gowan), Pat Taylor, A G, Francisco Colon, Edward McGrady, Angie Rocha, and Angela Ocasio Ocasio are marked `excluded_unrelated`. Records for Cristina G, Maria Maticorena, Pebbles Smart, Danza Alme, Lorya Jones, Sandra Omogbai, Bris Bonilla, and Gladys Hunt are marked `excluded_blank`. The public collection is produced by an explicit allowlist of the six publishable source IDs, not keyword or sentiment inference. Tests compare the public IDs against that allowlist and assert that every excluded fixture ID is absent.
+
 **Mazed Shake**
 
 > Used their gutter cleaning service for the first time this spring and was blown away by the attention to detail. They checked every downspout, cleared all debris, and even noted a small crack we missed!
@@ -101,6 +112,8 @@ The main navigation contains `Services`, `Reviews`, and `Request`. The phone num
 
 No About, Projects, Financing, Commercial, Storm, Emergency, Service Areas, or Contact route is created without owner-approved content.
 
+Next.js uses `output: "export"` and `trailingSlash: true`. Every route above must emit its own `<route>/index.html` artifact and contain its core headings, service copy, reviews, hours, navigation, and phone action in server-rendered HTML. Client navigation is enhancement only. The route verification test opens the emitted HTML files directly and the browser QA loads each deep URL as a fresh navigation with JavaScript disabled.
+
 ## 5. Homepage Narrative
 
 The homepage follows a five-part conversion sequence:
@@ -132,11 +145,13 @@ The environment must remain abstract and non-documentary. It cannot resemble a c
 
 The exact accessible variants may be adjusted during implementation while preserving this relationship.
 
-Use a condensed structural display typeface for major headings and a highly readable civic-style sans serif for body and controls. Both must be locally bundled or build-time bundled, with stable fallbacks and no runtime dependency on a third-party font host.
+Use **Teko** at weights 500 and 600 for major headings and **Public Sans** at weights 400, 500, 600, and 700 for body and controls. Both are OFL-1.1 licensed and must be bundled into the static build through `next/font`, with stable fallbacks and no runtime dependency on a third-party font host. Their license records belong in the media manifest.
 
 ### 6.3 Media ethics and manifest
 
-Before interface implementation, create and approve a media manifest for every generated or supplied visual. For each asset record: ID, filename, source, section, aspect ratio, desktop/mobile use, alt treatment, documentary/decorative status, rights status, and approval status.
+Before interface implementation, create `docs/design/media-manifest.md` for every generated or supplied production visual. For each asset record: ID, filename, source, section, aspect ratio, desktop/mobile use, alt treatment, documentary/decorative status, rights status, and approval status. Status is one of `pending`, `approved`, or `rejected`.
+
+The user is the approver. The manifest and concept images are presented in conversation for explicit approval. Any `pending` required production asset blocks interface implementation; a `rejected` asset is removed from the design and code plan; only `approved` assets may enter `public/`. Approval is recorded with the date and approved asset IDs in `docs/design/media-approval.md` and committed before interface code begins.
 
 Generated media is limited to abstract, clearly decorative roof planes, rain, chalk lines, water paths, material-like textures, and lighting fields. It must not create a realistic property, roof damage, project, worker, customer, vehicle, or company proof.
 
@@ -147,9 +162,17 @@ Motion responsibilities are isolated so two libraries never control the same tra
 - React Three Fiber renders the hero’s abstract roof planes, rain particles, and changing environmental light.
 - GSAP with ScrollTrigger controls the long chalk-line journey, section-linked weather transition, and water-shedding path.
 - Motion controls navigation states, button feedback, service reveals, review transitions, and request-step transitions.
-- Native browser scrolling remains the default. Lenis may be used only if it does not weaken anchor navigation, keyboard behavior, reduced motion, or low-power performance.
+- Native browser scrolling is used. Lenis is not included in the demo.
 
-The WebGL scene must cap device pixel ratio, pause when the document is hidden, and simplify on small or low-power devices. If WebGL fails or is disabled, a static SVG roof contour preserves the composition and meaning.
+The WebGL quality tier is selected by a pure, unit-tested function:
+
+- `static`: reduced motion is requested, data saver is enabled, WebGL initialization fails, or the device reports 2 GB or less of memory.
+- `reduced`: viewport width is below 768 CSS pixels, reported device memory is 4 GB or less, or hardware concurrency is 4 or fewer logical processors.
+- `full`: none of the static or reduced conditions applies.
+
+Browsers that do not expose device memory or hardware concurrency simply ignore the missing signal. Full quality caps device pixel ratio at 1.5 and renders at most 500 rain particles. Reduced quality caps device pixel ratio at 1 and renders at most 120 rain particles with simplified lighting. Static quality mounts no canvas and shows the resolved SVG roof contour. The renderer stops its animation loop while `document.visibilityState !== "visible"` and resumes only on visibility return.
+
+If WebGL fails or is disabled, the static SVG roof contour preserves the composition and meaning.
 
 `prefers-reduced-motion: reduce` removes scroll scrubbing, particle movement, parallax, animated counting, and smooth scrolling. Content appears immediately, and the roof contour is shown in its resolved state.
 
@@ -163,13 +186,34 @@ The request preview is a client-only state machine with three steps:
 
 Client-side Zod validation provides helpful field errors. The form does not call `fetch`, submit an HTML form action, write to cookies, local storage, session storage, IndexedDB, analytics, console logs, or any external provider. It does not accept files or property-access details.
 
+The typed input contract is:
+
+- `serviceId`: one of the six approved service IDs
+- `name`: trimmed, 2-80 characters
+- `phone`: trimmed, 7-20 characters, containing only digits, spaces, parentheses, `+`, hyphens, or periods
+- `email`: optional; empty or a syntactically valid address of at most 254 characters
+- `callbackPeriod`: `morning_8_12`, `afternoon_12_4`, `evening_4_8`, or `no_preference`
+- `description`: trimmed, 10-500 characters
+
+The state values are `service`, `details`, `review`, and `prepared`. Supported events are:
+
+- `SELECT_SERVICE`: set the service and remain on `service`
+- `CONTINUE`: validate the current step, then advance from `service` to `details` or `details` to `review`
+- `UPDATE_FIELD`: update one details field without leaving the state
+- `BACK`: move `details` to `service` or `review` to `details`, preserving values
+- `PREPARE`: validate the complete input and move `review` to `prepared`
+- `EDIT`: move `prepared` to `details`, preserving values
+- `CLEAR`: erase every value and return to `service`
+
+Invalid events leave state unchanged. Validation failure returns focus to the first invalid field and never enters the next state.
+
 The non-transmission notice appears before the first field, on the review step, and in the final state. The final heading is exactly:
 
 > Request prepared—not sent or scheduled.
 
 Supporting copy tells the visitor to call `(973) 582-7466` to contact the business. Available actions are `Call now`, `Edit request`, and `Clear request`. There is no success checkmark, confirmation number, appointment time, staff assignment, or thank-you language that implies delivery.
 
-The state machine boundary is represented by a `RequestAdapter` interface. The demo implementation exposes only a local preview capability. A future operational adapter is out of scope until the owner approves destination, consent language, privacy terms, validation, spam protection, rate limits, idempotency, logging, retention, and failure handling.
+The only adapter is a synchronous, pure `PreviewRequestAdapter` with one method: `prepare(input: RequestInput): PreviewResult`. `PreviewResult` is either `{ ok: true, summary: RequestSummary }` or `{ ok: false, issues: FieldIssue[] }`. The summary contains the validated human-readable fields only; it has no confirmation ID, timestamp, delivery status, or scheduling status. No submit or delivery method exists. A future operational adapter is a separate design task and is out of scope until the owner approves destination, consent language, privacy terms, server validation, spam protection, rate limits, idempotency, logging, retention, and failure handling.
 
 ## 9. Component and Data Boundaries
 
@@ -187,7 +231,7 @@ The implementation should keep these units independently understandable and test
 - `BusinessHours`: supplied schedule without live open/closed claims
 - `RequestPreview`: local state machine and field validation
 - `DemoNotice`: reusable non-transmission language
-- `RequestAdapter`: interface that prevents UI code from assuming operational delivery
+- `PreviewRequestAdapter`: pure local summary boundary with no delivery method
 
 Components consume typed data rather than duplicating business facts. Tests should fail when a component hard-codes a second phone number, hours string, service list, or review.
 
@@ -243,6 +287,16 @@ Automated verification must cover:
 Browser verification must cover desktop and mobile navigation, direct deep routes, every service page, every CTA destination, phone links, the complete request-preview path, JavaScript-disabled content, WebGL fallback, reduced motion, keyboard focus, 200% zoom, animation settling, console errors, broken assets, and horizontal overflow.
 
 Visual verification must compare approved section concepts against desktop and mobile implementation screenshots. The final fidelity ledger records at least five concrete checks across copy, layout, typography, palette, media treatment, spacing, mobile behavior, and motion.
+
+Before implementation, create and present this reproducible baseline set in `docs/design/concepts/`:
+
+- `concept-home-hero-desktop.png` at 1440 x 900
+- `concept-home-services-reviews-desktop.png` at 1440 x 1100
+- `concept-request-desktop.png` at 1440 x 1000
+- `concept-home-mobile.png` at 390 x 844
+- `concept-request-mobile.png` at 390 x 844
+
+The user approves the complete set in conversation. Record the approved filenames, dimensions, and approval date in `docs/design/concept-approval.md`. Those committed files become the visual baseline; any regenerated concept requires new approval. Browser screenshots are captured at the matching dimensions where supported and compared directly with `view_image` before handoff.
 
 ## 14. Owner Activation Boundary
 
