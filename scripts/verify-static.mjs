@@ -9,6 +9,8 @@ import { JSDOM } from "jsdom";
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const workspace = path.resolve(scriptDirectory, "..");
 const outputDirectory = path.join(workspace, "out");
+const publishSegment = process.env.PUBLISH_BASE_PATH?.trim().replace(/^\/+|\/+$/g, "") ?? "";
+const publishBasePath = publishSegment ? `/${publishSegment}` : "";
 const routeSource = await readFile(path.join(workspace, "src", "content", "route-manifest.ts"), "utf8");
 const routes = [...routeSource.matchAll(/"(\/[^"\n]*\/?)"/g)]
   .map((match) => match[1])
@@ -24,7 +26,12 @@ function routeFile(route) {
 }
 
 function localFile(urlPath) {
-  const pathname = decodeURIComponent(urlPath.split(/[?#]/, 1)[0]);
+  const emittedPathname = decodeURIComponent(urlPath.split(/[?#]/, 1)[0]);
+  const pathname = publishBasePath && (
+    emittedPathname === publishBasePath || emittedPathname.startsWith(`${publishBasePath}/`)
+  )
+    ? emittedPathname.slice(publishBasePath.length) || "/"
+    : emittedPathname;
   if (pathname === "/") return routeFile("/");
   if (pathname.endsWith("/")) return routeFile(pathname);
   if (path.extname(pathname)) return path.join(outputDirectory, ...pathname.split("/").filter(Boolean));

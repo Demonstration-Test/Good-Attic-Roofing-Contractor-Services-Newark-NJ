@@ -7,6 +7,8 @@ import { chromium } from "playwright";
 
 const workspace = process.cwd();
 const outputDirectory = path.join(workspace, "out");
+const publishSegment = process.env.PUBLISH_BASE_PATH?.trim().replace(/^\/+|\/+$/g, "") ?? "";
+const publishBasePath = publishSegment ? `/${publishSegment}` : "";
 const contentTypes = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
@@ -19,7 +21,13 @@ const contentTypes = {
 };
 
 function resolveOutputFile(url) {
-  const pathname = decodeURIComponent(new URL(url, "http://localhost").pathname);
+  const emittedPathname = decodeURIComponent(new URL(url, "http://localhost").pathname);
+  if (publishBasePath && !(
+    emittedPathname === publishBasePath || emittedPathname.startsWith(`${publishBasePath}/`)
+  )) return null;
+  const pathname = publishBasePath
+    ? emittedPathname.slice(publishBasePath.length) || "/"
+    : emittedPathname;
   let candidate = path.resolve(outputDirectory, `.${pathname}`);
   assert.ok(candidate.startsWith(outputDirectory), "Refused path outside the static output.");
   if (pathname.endsWith("/") || (existsSync(candidate) && statSync(candidate).isDirectory())) {
@@ -35,7 +43,7 @@ const server = createServer((request, response) => {
     return;
   }
   const file = resolveOutputFile(request.url ?? "/");
-  if (!existsSync(file) || !statSync(file).isFile()) {
+  if (!file || !existsSync(file) || !statSync(file).isFile()) {
     response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
     response.end("Not found");
     return;
@@ -51,6 +59,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const address = server.address();
 assert.ok(address && typeof address === "object");
 const origin = `http://127.0.0.1:${address.port}`;
+const siteRoot = `${origin}${publishBasePath}`;
 const browser = await chromium.launch({ headless: true });
 
 try {
@@ -71,7 +80,7 @@ try {
     }
   });
 
-  await page.goto(`${origin}/`, { waitUntil: "networkidle" });
+  await page.goto(`${siteRoot}/`, { waitUntil: "networkidle" });
   assert.equal((await page.locator("main h1").textContent())?.trim(), "Protection, restored.");
   assert.equal(await page.locator(".service-list > li").count(), 6);
   assert.equal(await page.locator('a[href="tel:+19735827466"]').count() > 0, true);
@@ -82,14 +91,14 @@ try {
   assert.equal(focusOutline, "solid");
 
   await page.setViewportSize({ width: 320, height: 700 });
-  await page.goto(`${origin}/services/roofing/`, { waitUntil: "networkidle" });
+  await page.goto(`${siteRoot}/services/roofing/`, { waitUntil: "networkidle" });
   assert.equal(
     await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     true,
   );
 
   await page.setViewportSize({ width: 720, height: 450 });
-  await page.goto(`${origin}/request/`, { waitUntil: "networkidle" });
+  await page.goto(`${siteRoot}/request/`, { waitUntil: "networkidle" });
   assert.equal(await page.locator('input[name="serviceId"]').count(), 6);
   assert.equal(
     await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
@@ -102,7 +111,7 @@ try {
     viewport: { width: 390, height: 844 },
   });
   const noScriptPage = await noScriptContext.newPage();
-  await noScriptPage.goto(`${origin}/request/`, { waitUntil: "load" });
+  await noScriptPage.goto(`${siteRoot}/request/`, { waitUntil: "load" });
   assert.equal((await noScriptPage.locator("main h1").textContent())?.trim(), "Prepare a service request");
   assert.equal(await noScriptPage.locator('input[name="serviceId"]').count(), 6);
   assert.equal(
@@ -116,7 +125,7 @@ try {
     viewport: { width: 1440, height: 900 },
   });
   const reducedPage = await reducedContext.newPage();
-  await reducedPage.goto(`${origin}/`, { waitUntil: "networkidle" });
+  await reducedPage.goto(`${siteRoot}/`, { waitUntil: "networkidle" });
   assert.equal(await reducedPage.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches), true);
   assert.equal(await reducedPage.locator('.weatherline-hero[data-quality-tier="static"]').count(), 1);
   assert.equal(await reducedPage.locator("canvas").count(), 0);
