@@ -69,4 +69,4 @@ The approved warm background is intentional and must not become white or gray. T
 
 ## Media boundary
 
-The approved concept PNGs are reference-only. Production visuals are code-native React Three Fiber geometry, SVG, and CSS. There are no public project photographs, people, vehicles, properties, damage images, certification marks, or manufacturer assets.
+The approved concept PNGs are the visual acceptance baseline and remain reference-only. Production artwork may use approved Higgsfield-generated responsive media for abstract roof planes, gutters, rain, water paths, material textures, and lighting fields, with SVG and CSS overlays for responsive technical detail and motion. Essential copy and controls remain code-native and accessible. There are no public project photographs, people, vehicles, identifiable properties, damage images, certification marks, manufacturer assets, or generated imagery presented as company proof.
