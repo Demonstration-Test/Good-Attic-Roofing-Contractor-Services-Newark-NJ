@@ -4,7 +4,7 @@
 
 **Corrected captures:** Five screenshots in `docs/design/qa-correction/`
 
-**Release status:** Awaiting explicit user approval; not pushed or deployed
+**Release status:** Explicitly approved by the user on August 1, 2026; cleared for GitHub Pages deployment
 
 ## Direct comparison
 
@@ -31,4 +31,4 @@
 
 ## Release gate
 
-These corrected captures and production media remain pending until the user approves the visual result. Do not push commit(s) or deploy GitHub Pages before that approval.
+The user explicitly approved the five corrected captures on August 1, 2026. The production media and implementation are cleared for the GitHub Pages release, subject to the automated release checks and live verification.

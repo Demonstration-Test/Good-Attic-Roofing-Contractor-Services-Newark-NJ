@@ -1,6 +1,6 @@
 # Good Attic & Roofing Contractor Services Media Manifest
 
-**Status:** Approved concepts; corrected production derivatives awaiting final visual approval
+**Status:** Approved concepts and corrected production derivatives
 
 **Prepared:** August 1, 2026  
 **Scope:** Owner-review demo visual concepts and planned production-media boundary
@@ -47,9 +47,9 @@ All accepted masters were generated on August 1, 2026 from an approved concept r
 
 | Media ID | Source and job | Native dimensions | Public derivatives | Intended surface | Alt treatment | Documentary status | Approval |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `PROD-01` | `higgsfield-weatherline-hero-desktop.png`; Higgsfield Nano Banana Pro job `45cbce10-ad27-4066-aed4-3829be6b3260` | 2752 x 1536 | `weatherline-hero-desktop.avif/.webp`, 2560 x 1440 | Desktop/tablet homepage hero | Empty alt; decorative | Abstract technical roof and gutter plate; no property, people, damage, or proof | Pending final screenshot approval |
-| `PROD-02` | `higgsfield-weatherline-hero-mobile.png`; Higgsfield Nano Banana Pro job `123d7dab-4c84-45d2-abb8-1e019fda8906` | 1536 x 2752 | `weatherline-hero-mobile.avif/.webp`, 1440 x 2560; also the derived `request-gutter-mobile.avif/.webp` | Mobile homepage and prepared-request visual field | Empty alt; decorative | Abstract technical roof and gutter plate; no property, people, damage, or proof | Pending final screenshot approval |
-| `PROD-03` | `higgsfield-request-gutter-desktop.png`; Higgsfield Seedream 4.5 job `eee5e8cb-7c28-45b2-85d9-ff095285a717` | 1440 x 2560 | Cropped `request-gutter-desktop.avif/.webp`, 900 x 1800 | Desktop request information rail | Empty alt; decorative | Technical gutter cutaway; no property, people, damage, or proof | Pending final screenshot approval |
+| `PROD-01` | `higgsfield-weatherline-hero-desktop.png`; Higgsfield Nano Banana Pro job `45cbce10-ad27-4066-aed4-3829be6b3260` | 2752 x 1536 | `weatherline-hero-desktop.avif/.webp`, 2560 x 1440 | Desktop/tablet homepage hero | Empty alt; decorative | Abstract technical roof and gutter plate; no property, people, damage, or proof | Approved August 1, 2026 |
+| `PROD-02` | `higgsfield-weatherline-hero-mobile.png`; Higgsfield Nano Banana Pro job `123d7dab-4c84-45d2-abb8-1e019fda8906` | 1536 x 2752 | `weatherline-hero-mobile.avif/.webp`, 1440 x 2560; also the derived `request-gutter-mobile.avif/.webp` | Mobile homepage and prepared-request visual field | Empty alt; decorative | Abstract technical roof and gutter plate; no property, people, damage, or proof | Approved August 1, 2026 |
+| `PROD-03` | `higgsfield-request-gutter-desktop.png`; Higgsfield Seedream 4.5 job `eee5e8cb-7c28-45b2-85d9-ff095285a717` | 1440 x 2560 | Cropped `request-gutter-desktop.avif/.webp`, 900 x 1800 | Desktop request information rail | Empty alt; decorative | Technical gutter cutaway; no property, people, damage, or proof | Approved August 1, 2026 |
 
 `PROD-02` is reused for the mobile request state because the dedicated request-mobile generation introduced an identifiable facade and was rejected. Reusing the approved abstract mobile master preserves consistency and avoids documentary cues.
 
