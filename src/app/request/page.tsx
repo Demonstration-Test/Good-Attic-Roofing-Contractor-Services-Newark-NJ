@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-import { DemoNotice } from "@/components/demo-notice";
 import { PageIntro } from "@/components/page-intro";
 import { PhoneLink } from "@/components/phone-link";
 import { siteConfig } from "@/content/site-config";
+import { RequestPreview } from "@/features/request/request-preview";
 
 export const metadata: Metadata = {
   title: "Prepare a service request",
@@ -18,14 +18,7 @@ export default function RequestPage() {
         <p>Build a request summary locally, then call the business to make contact.</p>
       </PageIntro>
       <section className="request-shell" aria-label="Local request preview">
-        <div>
-          <DemoNotice />
-          <h2>Choose a service to begin.</h2>
-          <p>
-            The guided preview will organize your details in this browser. It does not transmit,
-            store, or confirm anything.
-          </p>
-        </div>
+        <RequestPreview />
         <aside className="request-callout">
           <h2>Call instead</h2>
           <PhoneLink className="request-phone">{siteConfig.phone.display}</PhoneLink>

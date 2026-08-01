@@ -6,11 +6,13 @@ import { PhoneLink } from "@/components/phone-link";
 import { ReviewLedger } from "@/components/review-ledger";
 import { ServiceList } from "@/components/service-list";
 import { siteConfig } from "@/content/site-config";
-import { ResolvedRoofContour } from "@/features/weatherline/resolved-roof-contour";
+import { ChalkLineJourney } from "@/features/weatherline/chalk-line-journey";
+import { WeatherlineHero } from "@/features/weatherline/weatherline-hero";
 
 export default function HomePage() {
   return (
     <main id="main-content">
+      <ChalkLineJourney />
       <section className="hero">
         <div className="hero-copy">
           <h1>Protection, restored.</h1>
@@ -28,7 +30,7 @@ export default function HomePage() {
           <BusinessHours />
         </div>
         <div className="hero-art">
-          <ResolvedRoofContour />
+          <WeatherlineHero />
         </div>
         <div className="hero-transition" aria-hidden="true" />
       </section>
